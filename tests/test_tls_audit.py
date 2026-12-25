@@ -303,9 +303,9 @@ class TestSSRFProtection(unittest.TestCase):
             "172.16.0.5",
             "192.168.1.1",
             "169.254.169.254",
-            "100.64.35.49",  # Tailscale CGNAT
+            "100.64.0.1",  # Tailscale CGNAT
             "mybox.local",
-            "mac-mini.tail1234.ts.net",
+            "node.example.ts.net",
             "service.internal",
         ]
         for host in blocked:
