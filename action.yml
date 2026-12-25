@@ -1,0 +1,38 @@
+name: "RemMap TLS & X.509 Audit"
+description: "Zero-dependency TLS endpoint, X.509 certificate chain, mTLS, and server TLS config auditor with SARIF output."
+author: "RemMap"
+branding:
+  icon: "lock"
+  color: "blue"
+inputs:
+  mode:
+    description: "Audit mode: cert, config, or check"
+    required: false
+    default: "config"
+  target:
+    description: "File, directory, or public host[:port] to audit"
+    required: true
+  fail-on:
+    description: "Minimum severity to fail CI: error, warning, info, never"
+    required: false
+    default: "error"
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 report"
+    required: false
+    default: ""
+  warn-days:
+    description: "Certificate expiry warning threshold in days (cert/check modes)"
+    required: false
+    default: "30"
+runs:
+  using: "composite"
+  steps:
+    - name: Run remmap-tls-audit
+      shell: bash
+      env:
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_WARN_DAYS: ${{ inputs.warn-days }}
+      run: bash "${{ github.action_path }}/scripts/action-run.sh"
