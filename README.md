@@ -1,3 +1,14 @@
+> **Consolidated into flagship RemMap (`v0.11.0+`)**
+>
+> All rules (`TLS001-TLS030`) and detection logic from `remmap-tls-audit` now live in the unified flagship CLI: **[remmapai/remmap](https://github.com/remmapai/remmap)** (`network` module).
+>
+> Install & run:
+> ```bash
+> pip install remmap
+> remmap tls <target> [--live]
+> ```
+> This standalone repository is archived for historical reference.
+
 # remmap-tls-audit
 
 [![CI](https://github.com/remmapai/remmap-tls-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/remmapai/remmap-tls-audit/actions/workflows/ci.yml)
